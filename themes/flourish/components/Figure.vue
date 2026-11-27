@@ -4,11 +4,14 @@ defineProps({
   alt: { type: String, default: '' },
   credit: { type: String, default: '' },
 })
+
+// Vite leaves an absolute public path untouched, so under a non-root base it 404s.
+const resolve = (path) => (path.startsWith('/') ? import.meta.env.BASE_URL + path.slice(1) : path)
 </script>
 
 <template>
   <figure class="tmpl-figure">
-    <img :src="src" :alt="alt" />
+    <img :src="resolve(src)" :alt="alt" />
     <figcaption v-if="credit">{{ credit }}</figcaption>
   </figure>
 </template>
